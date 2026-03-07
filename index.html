@@ -13,7 +13,6 @@
         * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
         body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: var(--dark); font-family: 'Inter', sans-serif; color: #e6edf3; cursor: crosshair; }
         
-        /* Interactive Cursor Glow */
         .cursor-glow { position: fixed; width: 450px; height: 450px; background: radial-gradient(circle, rgba(0, 242, 254, 0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 0; transform: translate(-50%, -50%); transition: 0.1s linear; }
         .container { width: 100%; height: 100%; display: flex; flex-direction: column; will-change: transform; transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
         .slide { flex: 0 0 100%; width: 100vw; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 8%; position: relative; background: radial-gradient(circle at center, #0f172a 0%, #05070a 100%); overflow: hidden; }
@@ -23,23 +22,26 @@
         @keyframes rotateChart { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         
         .beacon { position: absolute; width: 22px; height: 22px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 20px var(--primary); animation: pulse-ring 2s infinite ease-in-out; z-index: 10; }
-        .roi-container { display: flex; align-items: center; justify-content: space-around; gap: 40px; margin-top: 20px; }
-        .pie-wrapper { position: relative; width: 260px; height: 260px; }
-        .pie-chart-vibrant { width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(var(--chart-1) 0% 65%, var(--chart-2) 65% 85%, var(--chart-3) 85% 100%); animation: rotateChart 20s linear infinite; }
-        .pie-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60%; height: 60%; background: var(--dark); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,0.1); }
-
-        h1 { font-size: 6rem; margin: 0; font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        h2 { font-size: 3.5rem; color: #fff; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 4px; font-weight: 900; text-align: center; width: 100%; }
-        h3 { color: var(--primary); margin-top: 0; font-size: 1.6rem; }
-        
-        table { width: 100%; border-collapse: collapse; }
-        th { text-align: left; color: var(--accent); padding: 15px; border-bottom: 2px solid #333; font-size: 0.9rem; text-transform: uppercase; }
-        td { padding: 15px; border-bottom: 1px solid #222; font-weight: 600; font-size: 1.1rem; }
-        
         .highlight { color: var(--accent); }
         .nav-dots { position: fixed; right: 30px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; z-index: 100; }
         .nav-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: 0.4s; }
         .nav-dot.active { background: var(--primary); transform: scale(1.8); box-shadow: 0 0 15px var(--primary); }
+
+        h1 { font-size: 6rem; margin: 0; font-weight: 900; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 3.5rem; color: #fff; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 4px; font-weight: 900; text-align: center; width: 100%; }
+        h3 { color: var(--primary); margin-top: 0; font-size: 1.6rem; }
+        ul { line-height: 1.8; font-size: 1.1rem; list-style-type: none; padding-left: 0; }
+        li { margin-bottom: 10px; display: flex; align-items: start; }
+        li::before { content: "•"; color: var(--primary); margin-right: 12px; font-weight: bold; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; color: var(--accent); padding: 15px; border-bottom: 2px solid #333; font-size: 0.9rem; text-transform: uppercase; }
+        td { padding: 15px; border-bottom: 1px solid #222; font-weight: 600; font-size: 1.1rem; }
+
+        .roi-container { display: flex; align-items: center; justify-content: space-around; gap: 40px; margin-top: 20px; }
+        .pie-wrapper { position: relative; width: 260px; height: 260px; }
+        .pie-chart-vibrant { width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(var(--chart-1) 0% 65%, var(--chart-2) 65% 85%, var(--chart-3) 85% 100%); animation: rotateChart 20s linear infinite; }
+        .pie-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60%; height: 60%; background: var(--dark); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,0.1); }
     </style>
 </head>
 <body>
@@ -91,33 +93,62 @@
             <div class="content-card">
                 <div class="beacon" style="top:-11px; right:-11px;"></div>
                 <h3>Marketing (GTM)</h3>
-                <ul style="line-height: 1.8; font-size: 1.1rem; list-style-type: none; padding-left: 0;">
-                    <li style="margin-bottom: 10px; display: flex; align-items: start;">
-                        <span style="color: #777; margin-right: 10px; font-size: 1.2rem;">&bull;</span>
-                        <span><strong>Campus Ambassadors:</strong> Ground-level reach in Tier-2 hubs.</span>
-                    </li>
-                    <li style="margin-bottom: 10px; display: flex; align-items: start;">
-                        <span style="color: #777; margin-right: 10px; font-size: 1.2rem;">&bull;</span>
-                        <span><strong>Social Growth:</strong> Viral Instagram skill-battles.</span>
-                    </li>
-                    <li style="display: flex; align-items: start;">
-                        <span style="color: #777; margin-right: 10px; font-size: 1.2rem;">&bull;</span>
-                        <span><strong>Viral Loop:</strong> "Invite-a-Skilled-Friend" rewards.</span>
-                    </li>
+                <ul>
+                    <li><strong>Campus Ambassadors:</strong> Ground-level reach in Tier-2 hubs.</li>
+                    <li><strong>Social Growth:</strong> Viral Instagram skill-battles.</li>
+                    <li><strong>Viral Loop:</strong> "Invite-a-Skilled-Friend" rewards.</li>
                 </ul>
             </div>
             <div class="content-card">
                 <h3>Scalability</h3>
-                <p style="line-height: 1.8; font-size: 1.1rem; color: #777;">
-                    Low-overhead SaaS model. Integration with <span style="color: #FF1493; font-weight: bold;">Startup India</span>. Expansion from 5 Beta campuses to Pan-India via automation.
+                <p style="line-height: 1.8; font-size: 1.1rem; color: #fff; opacity: 0.9;">
+                    Low-overhead SaaS model. Integration with <span style="color: var(--accent); font-weight: bold;">Startup India</span>. Expansion from 5 Beta campuses to Pan-India via automation.
                 </p>
-                <div class="nav-dots" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); gap: 8px;">
-                    <div class="nav-dot" style="width: 8px; height: 8px; background: rgba(255,255,255,0.2);"></div>
-                    <div class="nav-dot active" style="width: 8px; height: 8px; background: #00f2fe; box-shadow: 0 0 10px #00f2fe;"></div>
-                    <div class="nav-dot" style="width: 8px; height: 8px; background: rgba(255,255,255,0.2);"></div>
-                    <div class="nav-dot" style="width: 8px; height: 8px; background: rgba(255,255,255,0.2);"></div>
-                    <div class="nav-dot" style="width: 8px; height: 8px; background: rgba(255,255,255,0.2);"></div>
+                <div style="display: flex; gap: 8px; margin-top: 20px;">
+                    <div style="width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.2);"></div>
+                    <div style="width:8px; height:8px; border-radius:50%; background:var(--primary); box-shadow: 0 0 10px var(--primary);"></div>
+                    <div style="width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.2);"></div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide">
+        <h2>Revenue Model</h2>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%;">
+            <div class="content-card">
+                <div class="beacon" style="top:-11px; right:-11px;"></div>
+                <h3>Primary Streams</h3>
+                <ul>
+                    <li>
+                        <div style="width: 100%;">
+                            <strong style="color: var(--primary);">10% Transaction Fee:</strong> 
+                            Success-based commission on every completed task.
+                        </div>
+                    </li>
+                    <li>
+                        <div style="width: 100%;">
+                            <strong style="color: var(--primary);">₹199 Sooq Pro:</strong> 
+                            Monthly subscription for verified badges & priority search.
+                        </div>
+                    </li>
+                    <li>
+                        <div style="width: 100%;">
+                            <strong style="color: var(--primary);">B2B Gigs:</strong> 
+                            Startup cohort hiring and enterprise bulk task management.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="content-card">
+                <h3>Unit Economics</h3>
+                <div style="background: rgba(0, 242, 254, 0.05); border-radius: 12px; padding: 20px; border-left: 4px solid var(--primary); margin-bottom: 20px;">
+                    <p style="margin: 0; font-size: 0.8rem; opacity: 0.7; text-transform: uppercase;">Target Avg. Order Value</p>
+                    <p style="margin: 5px 0 0 0; font-size: 2.2rem; font-weight: 900;">₹1,200</p>
+                </div>
+                <p style="font-size: 1rem; opacity: 0.8; line-height: 1.6;">
+                    "Automated compliance via Razorpay Escrow ensures lean operations while converting student sellers into alumni buyers for lifetime value".
+                </p>
             </div>
         </div>
     </section>
@@ -126,6 +157,7 @@
         <h2>Capital Requirements</h2>
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%;">
             <div class="content-card">
+                <div class="beacon" style="top:-11px; left:-11px;"></div>
                 <h3>Launch Budget</h3>
                 <table>
                     <tr><td>MVP & Tech Dev</td><td class="highlight">₹2.50L</td></tr>
@@ -181,7 +213,7 @@
                 <tr><td>Legal</td><td>GST Automated</td><td>Tax Breaks</td></tr>
             </table>
             <p style="margin-top:40px; text-align:center; opacity:0.7; font-size: 0.9rem; font-style: italic;">
-                "Sustainability is built on transitioning student sellers into alumni buyers, creating a lifetime value loop."
+                "Sustainability is built on transitioning student sellers into alumni buyers, creating a lifetime value loop".
             </p>
         </div>
     </section>
@@ -194,13 +226,11 @@
     const container = document.getElementById('main-container');
     const glow = document.getElementById('glow');
 
-    // Interactive Cursor Glow
     document.addEventListener('mousemove', (e) => {
         glow.style.left = e.clientX + 'px';
         glow.style.top = e.clientY + 'px';
     });
 
-    // Nav Dots
     const slides = document.querySelectorAll('.slide');
     const dotsContainer = document.getElementById('dots');
     slides.forEach((_, i) => {
