@@ -15,19 +15,14 @@
         
         /* Interactive Cursor Glow */
         .cursor-glow { position: fixed; width: 450px; height: 450px; background: radial-gradient(circle, rgba(0, 242, 254, 0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 0; transform: translate(-50%, -50%); transition: 0.1s linear; }
-
         .container { width: 100%; height: 100%; display: flex; flex-direction: column; will-change: transform; transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
         .slide { flex: 0 0 100%; width: 100vw; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 8%; position: relative; background: radial-gradient(circle at center, #0f172a 0%, #05070a 100%); overflow: hidden; }
-        
         .content-card { background: var(--glass); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 40px; width: 100%; max-width: 1100px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); position: relative; z-index: 2; }
 
-        /* Animations */
         @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.8; } 50% { transform: scale(1.2); opacity: 0.4; } 100% { transform: scale(0.8); opacity: 0.8; } }
         @keyframes rotateChart { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         
         .beacon { position: absolute; width: 22px; height: 22px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 20px var(--primary); animation: pulse-ring 2s infinite ease-in-out; z-index: 10; }
-
-        /* ROI Chart Styles */
         .roi-container { display: flex; align-items: center; justify-content: space-around; gap: 40px; margin-top: 20px; }
         .pie-wrapper { position: relative; width: 260px; height: 260px; }
         .pie-chart-vibrant { width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(var(--chart-1) 0% 65%, var(--chart-2) 65% 85%, var(--chart-3) 85% 100%); animation: rotateChart 20s linear infinite; }
@@ -57,8 +52,7 @@
     <section class="slide">
         <h1>SooqSwap</h1>
         <p style="font-size: 1.8rem; color: var(--secondary); letter-spacing: 12px; font-weight: 300; margin-bottom: 40px;">THE SKILL ECONOMY</p>
-        
-        <div class="content-card" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0, 242, 254, 0.2);">
+        <div class="content-card">
             <p style="text-align: center; font-size: 2.2rem; margin-bottom: 35px; color: #fff; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;">
                 Engineered by Students. Empowering the Future.
             </p>
@@ -92,10 +86,46 @@
     </section>
 
     <section class="slide">
+        <h2>Operational Strategy</h2>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%;">
+            <div class="content-card">
+                <div class="beacon" style="top:-11px; right:-11px;"></div>
+                <h3>Marketing (GTM)</h3>
+                <ul style="line-height: 1.8; font-size: 1.1rem; list-style-type: none; padding-left: 0;">
+                    <li style="margin-bottom: 10px; display: flex; align-items: start;">
+                        <span style="color: #777; margin-right: 10px; font-size: 1.2rem;">&bull;</span>
+                        <span><strong>Campus Ambassadors:</strong> Ground-level reach in Tier-2 hubs.</span>
+                    </li>
+                    <li style="margin-bottom: 10px; display: flex; align-items: start;">
+                        <span style="color: #777; margin-right: 10px; font-size: 1.2rem;">&bull;</span>
+                        <span><strong>Social Growth:</strong> Viral Instagram skill-battles.</span>
+                    </li>
+                    <li style="display: flex; align-items: start;">
+                        <span style="color: #777; margin-right: 10px; font-size: 1.2rem;">&bull;</span>
+                        <span><strong>Viral Loop:</strong> "Invite-a-Skilled-Friend" rewards.</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="content-card">
+                <h3>Scalability</h3>
+                <p style="line-height: 1.8; font-size: 1.1rem; color: #777;">
+                    Low-overhead SaaS model. Integration with <span style="color: #FF1493; font-weight: bold;">Startup India</span>. Expansion from 5 Beta campuses to Pan-India via automation.
+                </p>
+                <div class="nav-dots" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); gap: 8px;">
+                    <div class="nav-dot" style="width: 8px; height: 8px; background: rgba(255,255,255,0.2);"></div>
+                    <div class="nav-dot active" style="width: 8px; height: 8px; background: #00f2fe; box-shadow: 0 0 10px #00f2fe;"></div>
+                    <div class="nav-dot" style="width: 8px; height: 8px; background: rgba(255,255,255,0.2);"></div>
+                    <div class="nav-dot" style="width: 8px; height: 8px; background: rgba(255,255,255,0.2);"></div>
+                    <div class="nav-dot" style="width: 8px; height: 8px; background: rgba(255,255,255,0.2);"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide">
         <h2>Capital Requirements</h2>
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%;">
             <div class="content-card">
-                <div class="beacon" style="top:-11px; left:-11px;"></div>
                 <h3>Launch Budget</h3>
                 <table>
                     <tr><td>MVP & Tech Dev</td><td class="highlight">₹2.50L</td></tr>
@@ -164,11 +194,13 @@
     const container = document.getElementById('main-container');
     const glow = document.getElementById('glow');
 
+    // Interactive Cursor Glow
     document.addEventListener('mousemove', (e) => {
         glow.style.left = e.clientX + 'px';
         glow.style.top = e.clientY + 'px';
     });
 
+    // Nav Dots
     const slides = document.querySelectorAll('.slide');
     const dotsContainer = document.getElementById('dots');
     slides.forEach((_, i) => {
